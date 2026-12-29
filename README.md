@@ -6,14 +6,6 @@ It started as a database course project and grew from there.
 
 ![Signing in, analyzing an app and opening the risk history](docs/demo.gif)
 
-## Why I built it
-
-<!-- Holden: write this -->
-
-## What was hard
-
-<!-- Holden: write this -->
-
 ## What it does
 
 - **Finds trackers.** The extension checks each page's requests against a list of 97 trackers, shows a score from 0 to 100 and sends the result to your dashboard once you connect it.
