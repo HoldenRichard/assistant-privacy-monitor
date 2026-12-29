@@ -1,0 +1,135 @@
+/* ===========================================
+   ADMIN DASHBOARD (PHASE 3 PROFESSIONAL UI)
+   =========================================== */
+
+.admin-dashboard {
+  padding: 40px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+.admin-dashboard-header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.admin-dashboard-header p {
+  opacity: 0.75;
+  margin-bottom: 32px;
+}
+
+.admin-summary-card {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+/* -----------------------------
+   SUMMARY GRID (Top Section)
+   ----------------------------- */
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.summary-card {
+  padding: 22px 20px;
+  border-radius: 16px;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  box-shadow: var(--card-shadow);
+  position: relative;
+  transition: 0.25s ease;
+}
+
+/* Lavender accent border — Option A */
+.summary-card.accent-card {
+  border: 2px solid rgba(157, 122, 255, 0.35);
+}
+
+.summary-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.summary-icon {
+  opacity: 0.8;
+  margin-bottom: 8px;
+}
+
+.summary-value {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.summary-label {
+  opacity: 0.75;
+  font-size: 0.95rem;
+}
+
+/* -----------------------------
+   NAVIGATION GRID (Card Links)
+   ----------------------------- */
+
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 32px;
+}
+
+.nav-card {
+  display: block;
+  padding: 26px;
+  text-decoration: none;
+  color: var(--text-primary);
+  background: var(--card-bg);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  transition: 0.25s ease;
+}
+
+/* Accent border on navigation cards */
+.nav-card.accent-card {
+  border: 2px solid rgba(157, 122, 255, 0.35);
+}
+
+.nav-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.nav-card-icon {
+  opacity: 0.9;
+  margin-bottom: 14px;
+}
+
+.nav-card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.nav-card-desc {
+  opacity: 0.75;
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  .admin-dashboard {
+    padding: 16px 14px 48px;
+  }
+
+  .admin-summary-grid,
+  .admin-stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .admin-dashboard-header h1 {
+    font-size: 1.3rem;
+  }
+}

@@ -1,0 +1,207 @@
+/* ===========================
+   BASE CARD STYLE
+   =========================== */
+
+.admin-card {
+  background: var(--card-bg);           /* Automatically adjusts for dark/light mode */
+  color: var(--text-primary);
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  transition: 0.2s ease;
+}
+
+.admin-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* Grid wrapper for pages like Flags, Snapshots, etc. */
+.admin-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+/* ===========================
+   USER CARDS (Admin → UsersPage)
+   =========================== */
+
+.admin-user-card {
+  background: var(--card-bg);
+  padding: 20px 24px;
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  transition: 0.2s ease;
+}
+
+.admin-user-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* Username + details */
+.admin-user-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.admin-user-meta {
+  opacity: 0.75;
+  margin-bottom: 2px;
+}
+
+.admin-user-date {
+  opacity: 0.55;
+}
+
+/* User grid layout */
+.admin-user-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+/* Top "Create User" card */
+.admin-create-card {
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 32px;
+}
+
+/* ===========================
+   FLAGS, SNAPSHOTS, SETTINGS CARDS
+   =========================== */
+
+.admin-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.admin-card-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.admin-card-subtitle {
+  opacity: 0.65;
+  margin-top: 2px;
+  font-size: 0.9rem;
+}
+
+.admin-card-text {
+  opacity: 0.85;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+/* Footer actions */
+.admin-card-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.admin-card-footer--actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* ===========================
+   TAGS (risk, severity, active)
+   =========================== */
+
+.admin-tag {
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.admin-tag--low {
+  background: #2e6930;
+  color: #d5ffd7;
+}
+
+.admin-tag--medium {
+  background: #b37d00;
+  color: #fff4d9;
+}
+
+.admin-tag--high {
+  background: #8d1a1a;
+  color: #ffd3d3;
+}
+
+.admin-tag--active {
+  background: #3c2aff;
+  color: white;
+}
+
+.admin-tag--inactive {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--text-primary);
+}
+
+/* ===========================
+   PILLS (e.g. "2 flags")
+   =========================== */
+
+.admin-pill {
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.admin-pill--neutral {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.admin-pill--alert {
+  background: rgba(255, 0, 0, 0.2);
+  color: #ffb3b3;
+}
+
+/* ===========================
+   INLINE ACTION BUTTON GROUP
+   =========================== */
+
+.admin-actions-inline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ===========================
+   LIGHT MODE COMPATIBILITY
+   =========================== */
+
+.light .admin-card,
+.light .admin-user-card,
+.light .admin-create-card {
+  background: #f3edf9; /* Soft lavender for light mode */
+  color: #1f1b2d;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* UNCHANGED — everything here remains from our previous version */
+
+/* Any accent-card now gets the lavender border */
+.accent-card {
+  border: 2px solid rgba(157, 122, 255, 0.35);
+}
+
+/* Lift + shadow hover (Option α) */
+.accent-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-hover);
+}

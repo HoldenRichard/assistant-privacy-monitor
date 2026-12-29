@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AssIstant Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+<!-- ── First-run onboarding wizard ── -->
+<div id="wizard-overlay" class="wizard-overlay" style="display:none">
+  <div class="wizard-card">
+    <!-- Step 1: Welcome -->
+    <div class="wizard-step" id="wiz-step-1">
+      <div class="wizard-logo"><img src="icons/icon48.png" alt="AssIstant" /></div>
+      <h2>Welcome to AssIstant</h2>
+      <p>Real-time privacy monitoring for every site you visit. Let's connect you to your dashboard.</p>
+      <p>Once connected, it sends each page's domain, title, trackers and score to your dashboard, and nowhere else. You can pause it or ignore a site from the popup.</p>
+      <div class="wizard-progress"><span class="wiz-dot active"></span><span class="wiz-dot"></span><span class="wiz-dot"></span></div>
+      <button class="btn btn-primary wizard-next" data-next="2">Get Started →</button>
+    </div>
+    <!-- Step 2: Dashboard URL -->
+    <div class="wizard-step" id="wiz-step-2" style="display:none">
+      <div class="wizard-step-num">Step 1 of 2</div>
+      <h2>Dashboard URL</h2>
+      <p>Enter the address where your AssIstant dashboard is running.</p>
+      <input id="wiz-url" class="field-input" type="url" placeholder="http://localhost:5173" />
+      <div class="wizard-progress"><span class="wiz-dot"></span><span class="wiz-dot active"></span><span class="wiz-dot"></span></div>
+      <div class="wizard-btn-row">
+        <button class="btn btn-secondary wizard-back" data-back="1">← Back</button>
+        <button class="btn btn-primary" id="wiz-url-next">Next →</button>
+      </div>
+    </div>
+    <!-- Step 3: API Key -->
+    <div class="wizard-step" id="wiz-step-3" style="display:none">
+      <div class="wizard-step-num">Step 2 of 2</div>
+      <h2>API Key</h2>
+      <p>Generate a key in Settings → Extension on your dashboard, then paste it here.</p>
+      <input id="wiz-key" class="field-input monospace" type="password" placeholder="ast_••••••••••••••••••••" autocomplete="off"/>
+      <div class="conn-status" id="wiz-conn-status" style="display:none">
+        <span class="conn-dot" id="wiz-conn-dot"></span>
+        <span id="wiz-conn-msg">—</span>
+      </div>
+      <div class="wizard-progress"><span class="wiz-dot"></span><span class="wiz-dot"></span><span class="wiz-dot active"></span></div>
+      <div class="wizard-btn-row">
+        <button class="btn btn-secondary wizard-back" data-back="2">← Back</button>
+        <button class="btn btn-primary" id="wiz-connect">Connect & Finish</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="options-wrap">
+
+  <header class="options-header">
+    <img class="options-logo" src="icons/icon48.png" alt="AssIstant" />
+    <div>
+      <h1>AssIstant</h1>
+      <p>Privacy Monitor — Extension Settings</p>
+    </div>
+  </header>
+
+  <!-- ── Connection ── -->
+  <section class="options-section">
+    <div class="options-section-title">Dashboard Connection</div>
+
+    <div class="field">
+      <label class="field-label" for="url-input">AssIstant URL</label>
+      <div class="field-hint">Your AssIstant dashboard address (no trailing slash)</div>
+      <input
+        id="url-input"
+        class="field-input"
+        type="url"
+        placeholder="http://localhost:5173"
+      />
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="key-input">API Key</label>
+      <div class="field-hint">Generate this in your dashboard under Settings → Extension.</div>
+      <input
+        id="key-input"
+        class="field-input monospace"
+        type="password"
+        placeholder="ast_••••••••••••••••••••••••••••••••"
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btn-save">Save & Test Connection</button>
+      <button class="btn btn-secondary" id="btn-clear-key">Clear Key</button>
+    </div>
+
+    <div class="conn-status" id="conn-status" style="display:none">
+      <span class="conn-dot" id="conn-dot"></span>
+      <span id="conn-msg">—</span>
+    </div>
+    <div class="status-msg" id="save-status"></div>
+  </section>
+
+  <!-- ── Privacy Settings ── -->
+  <section class="options-section">
+    <div class="options-section-title">Monitoring</div>
+
+    <div class="toggle-row">
+      <div class="toggle-info">
+        <div class="toggle-name">High-risk notifications</div>
+        <div class="toggle-desc">Show an alert when a page scores above 70/100</div>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="toggle-notify" checked />
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <hr class="section-divider" />
+
+    <div class="toggle-row">
+      <div class="toggle-info">
+        <div class="toggle-name">Sync to dashboard automatically</div>
+        <div class="toggle-desc">Send page events 4 seconds after load (uses network + storage)</div>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="toggle-autosync" checked />
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <hr class="section-divider" />
+
+    <div class="toggle-row">
+      <div class="toggle-info">
+        <div class="toggle-name">Content script analysis</div>
+        <div class="toggle-desc">Detect canvas fingerprinting, WebRTC leaks, and permission requests</div>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="toggle-content" checked />
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btn-save-prefs">Save Preferences</button>
+    </div>
+    <div class="status-msg" id="prefs-status"></div>
+  </section>
+
+  <!-- ── Blocklist ── -->
+  <section class="options-section">
+    <div class="options-section-title">Ignore List</div>
+    <div class="field-hint" style="margin-bottom:10px">
+      Domains added here will be silently skipped — no data sent to dashboard.
+    </div>
+
+    <div style="display:flex;gap:8px">
+      <input
+        id="blocklist-input"
+        class="field-input"
+        type="text"
+        placeholder="example.com"
+        style="flex:1"
+      />
+      <button class="btn btn-secondary" id="btn-add-block">Add</button>
+    </div>
+
+    <div class="blocklist" id="blocklist-chips">
+      <span class="blocklist-empty">No domains ignored</span>
+    </div>
+
+    <div style="margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-secondary" id="btn-sync-blocklist">↕ Sync with dashboard</button>
+      <span class="status-msg" id="sync-status" style="font-size:12px"></span>
+    </div>
+    <div class="field-hint" style="margin-top:6px">
+      Pull your server-side ignored domains and merge them with the local list. Requires a saved API key.
+    </div>
+
+    <div id="server-blocklist-wrap" style="margin-top:12px;display:none">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px">
+        Server-side ignored domains
+      </div>
+      <div class="blocklist" id="server-blocklist-chips">
+        <span class="blocklist-empty">None</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Generated API Keys ── -->
+  <section class="options-section" id="keys-section">
+    <div class="options-section-title">Extension API Keys</div>
+    <div class="field-hint" style="margin-bottom:12px">
+      Keys are generated from your dashboard. Each key is scoped to your account.
+      Copy one and paste it above.
+    </div>
+
+    <table class="keys-table" id="keys-table" style="display:none">
+      <thead>
+        <tr>
+          <th>Key (masked)</th>
+          <th>Created</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="keys-tbody"></tbody>
+    </table>
+
+    <div id="keys-empty" style="font-size:12px;color:var(--muted);margin-bottom:10px">
+      No keys loaded — save a valid API key to see key info here.
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" id="btn-open-settings">Open Dashboard Settings</button>
+    </div>
+  </section>
+
+</div>
+<script src="options.js"></script>
+</body>
+</html>

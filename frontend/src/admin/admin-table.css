@@ -1,0 +1,166 @@
+/* ============================================================
+   ADMIN TABLE SYSTEM — GLOBAL
+   Used across Admin Dashboard, Users, Flags, Logs, Settings Profiles
+   ============================================================ */
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.admin-table th {
+  text-align: left;
+  font-weight: 600;
+  padding: 10px 14px;
+  color: var(--text-secondary);
+}
+
+.admin-table td {
+  padding: 10px 14px;
+  vertical-align: middle;
+}
+
+/* Rows */
+.admin-table tr {
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+body.light-mode .admin-table tr {
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+}
+
+/* ================================================
+   ADMIN TABLE WRAPPERS
+   ================================================ */
+
+.admin-table-wrapper {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+.admin-table-wrapper--inner {
+  padding: 12px 0 4px 0;
+  margin-top: 8px;
+}
+
+/* ================================================
+   DASHBOARD SUMMARY TABLES (compact mode)
+   ================================================ */
+
+.admin-table--summary {
+  font-size: 0.85rem;
+}
+
+.admin-table--summary td,
+.admin-table--summary th {
+  padding: 6px 10px;
+}
+
+.admin-table--summary tr {
+  border-bottom: none;
+}
+
+/* ================================================
+   SETTINGS PROFILES TABLE (fixed squishing issue)
+   ================================================ */
+
+.admin-table--inner {
+  width: 100%;
+  table-layout: auto !important;     /* allow columns to size naturally */
+  border-collapse: separate;
+  border-spacing: 0 6px;             /* spacing between rows improves readability */
+  margin-top: 6px;
+}
+
+.admin-table--inner th,
+.admin-table--inner td {
+  padding: 10px 14px !important;
+  white-space: nowrap;               /* prevent weird multi-line wrapping */
+  text-align: left;
+}
+
+/* Column width balancing */
+.admin-table--inner td:nth-child(1) { width: 32%; } /* Name */
+.admin-table--inner td:nth-child(2) { width: 18%; } /* Mode */
+.admin-table--inner td:nth-child(3) { width: 15%; } /* Active */
+.admin-table--inner td:nth-child(4) { width: 25%; } /* Created */
+.admin-table--inner td:nth-child(5) { width: 10%; } /* Actions */
+
+/* Light mode optimization */
+body.light-mode .admin-table--inner th,
+body.light-mode .admin-table--inner td {
+  color: #333;
+}
+
+/* Row styling (light hover for readability) */
+.admin-table--inner tr {
+  background: rgba(255,255,255,0.03);
+  border-radius: 6px;
+}
+
+body.light-mode .admin-table--inner tr {
+  background: rgba(0,0,0,0.03);
+}
+
+.admin-table--inner tr:hover {
+  background: rgba(255,255,255,0.06);
+}
+
+body.light-mode .admin-table--inner tr:hover {
+  background: rgba(0,0,0,0.05);
+}
+
+/* ================================================
+   INLINE ACTION BUTTONS
+   ================================================ */
+
+.admin-actions-inline {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* Subtle admin link */
+.admin-link--subtle {
+  color: var(--accent-light);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.admin-link--subtle:hover {
+  text-decoration: underline;
+}
+
+/* Tag system */
+.admin-tag {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.admin-tag--active {
+  background: var(--accent);
+}
+
+.admin-tag--inactive {
+  background: #777;
+}
+
+
+@media (max-width: 640px) {
+  .admin-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-table th,
+  .admin-table td {
+    font-size: 0.78rem;
+    padding: 8px 10px;
+  }
+}

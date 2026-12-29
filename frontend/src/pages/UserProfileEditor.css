@@ -1,0 +1,593 @@
+/* ------------------------------------------
+   Overall Page Layout
+------------------------------------------ */
+
+.upe-page {
+  padding: 40px;
+  padding-bottom: 120px;
+  max-width: 1100px;
+  margin: 0 auto;
+  color: var(--text-primary);
+  font-family: Inter, sans-serif;
+}
+
+/* ------------------------------------------
+   Header / Title Bar
+------------------------------------------ */
+
+.upe-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.upe-header-left h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.upe-subtitle {
+  opacity: 0.7;
+  font-size: 0.95rem;
+}
+
+.upe-header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.upe-header-mode-label {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+/* ------------------------------------------
+   Mode chips (segmented switcher)
+------------------------------------------ */
+
+.upe-mode-chips {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.upe-mode-chip {
+  border: none;
+  background: transparent;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease,
+    transform 0.12s ease;
+}
+
+.upe-mode-chip:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+.upe-mode-chip--active {
+  background: var(--accent, #ff6600);
+  color: white;
+  box-shadow: 0 0 14px rgba(255, 102, 0, 0.4);
+}
+
+/* Small pill tag for active profile */
+.upe-pill-tag {
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.15);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: #bbf7d0;
+}
+
+/* ------------------------------------------
+   Summary / Overview Card
+------------------------------------------ */
+
+.upe-main-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.upe-left-column {
+  width: 34%;
+  min-width: 280px;
+}
+
+.upe-right-column {
+  flex: 1;
+  max-height: calc(100vh - 210px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Sticky overview on desktop */
+.upe-overview-card {
+  position: sticky;
+  top: 96px;
+}
+
+/* Card Styling (Option B) */
+
+.upe-card {
+  background: var(--card-bg, rgba(34, 25, 60, 0.9));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 24px 24px 22px;
+  margin-bottom: 24px;
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  transition: box-shadow 0.18s ease, border-color 0.18s ease,
+    transform 0.12s ease, background 0.18s ease;
+}
+
+.upe-card:hover,
+.upe-card:focus-within {
+  border-color: rgba(255, 102, 0, 0.6);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  transform: translateY(-2px);
+}
+
+.upe-card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.upe-card-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* Overview contents */
+
+.upe-summary-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.upe-summary-text {
+  max-width: 70%;
+}
+
+.upe-summary-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent, #ff6600);
+  margin-bottom: 4px;
+}
+
+.upe-summary-blurb {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.upe-summary-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 76px;
+}
+
+.upe-score-number {
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.upe-score-caption {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.upe-overview-divider {
+  height: 1px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.35),
+    transparent 70%
+  );
+  opacity: 0.5;
+  margin: 16px 0 12px;
+}
+
+.upe-overview-description .upe-label {
+  font-size: 0.9rem;
+}
+
+/* ------------------------------------------
+   Basic Info / Inputs
+------------------------------------------ */
+
+.upe-basic-info-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.upe-label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Inputs */
+
+.upe-input,
+.upe-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  resize: none;
+  font-size: 0.95rem;
+}
+
+.upe-input:focus,
+.upe-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ------------------------------------------
+   Toggles (Option C)
+------------------------------------------ */
+
+.upe-section-help {
+  font-size: 0.88rem;
+  opacity: 0.78;
+  margin-bottom: 10px;
+}
+
+.upe-toggle-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.upe-toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.upe-toggle-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.upe-toggle-label {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Switch */
+
+.upe-toggle {
+  width: 48px;
+  height: 26px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  border: none;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease,
+    transform 0.12s ease;
+  padding: 0;
+}
+
+.upe-toggle:hover {
+  box-shadow: 0 0 12px rgba(255, 102, 0, 0.35);
+  transform: translateY(-1px);
+}
+
+.upe-toggle:focus-visible {
+  outline: 2px solid var(--accent, #ff6600);
+  outline-offset: 2px;
+}
+
+.upe-toggle.on {
+  background: var(--accent, #ff6600);
+}
+
+.upe-toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 999px;
+  transition: transform 0.22s ease;
+}
+
+.upe-toggle.on .upe-toggle-thumb {
+  transform: translateX(22px);
+}
+
+/* ------------------------------------------
+   Segmented pills (radio-style)
+------------------------------------------ */
+
+.upe-radio-group {
+  margin-top: 14px;
+}
+
+.upe-field-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.upe-radio-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.upe-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: background 0.18s ease, border-color 0.18s ease,
+    box-shadow 0.18s ease, transform 0.12s ease;
+}
+
+.upe-pill:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.upe-pill--active {
+  background: var(--accent, #ff6600);
+  border-color: var(--accent, #ff6600);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(255, 102, 0, 0.5);
+}
+
+/* ------------------------------------------
+   Footer Buttons
+------------------------------------------ */
+
+.upe-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.upe-error {
+  color: #fecaca;
+  font-size: 0.9rem;
+}
+
+.upe-footer-actions {
+  display: flex;
+  gap: 14px;
+}
+
+.upe-btn-secondary,
+.upe-btn-primary {
+  padding: 10px 22px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* Secondary (Back) */
+
+.upe-btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-primary);
+}
+
+.upe-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Primary (Save) */
+
+.upe-btn-primary {
+  background: var(--accent, #ff6600);
+  border: none;
+  color: white;
+  box-shadow: 0 0 12px rgba(255, 102, 0, 0.35);
+}
+
+.upe-btn-primary:hover {
+  background: #c4b5fd;
+  box-shadow: 0 0 16px rgba(255, 102, 0, 0.6);
+}
+
+/* ------------------------------------------
+   Scrollbar polish for right column
+------------------------------------------ */
+
+.upe-right-column::-webkit-scrollbar {
+  width: 6px;
+}
+
+.upe-right-column::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.upe-right-column::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+}
+
+/* ------------------------------------------
+   Responsive
+------------------------------------------ */
+
+@media (max-width: 900px) {
+  .upe-page {
+    padding: 24px 20px 90px;
+  }
+
+  .upe-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .upe-header-right {
+    align-items: flex-start;
+  }
+
+  .upe-main-layout {
+    flex-direction: column;
+  }
+
+  .upe-left-column {
+    width: 100%;
+    position: static;
+  }
+
+  .upe-right-column {
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .upe-card {
+    padding: 20px;
+  }
+
+  .upe-summary-main {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .upe-summary-text {
+    max-width: 100%;
+  }
+
+  .upe-mode-chip {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+  }
+
+  .upe-pill {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+  }
+}
+
+/* ------------------------------------------
+   Editable Profile Name
+------------------------------------------ */
+
+.upe-title-editable {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.upe-edit-icon {
+  cursor: pointer;
+  opacity: 0.6;
+  font-size: 1.2rem;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.upe-edit-icon:hover {
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+.upe-edit-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.upe-edit-input {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.08);
+  color: var(--text-primary);
+  font-size: 1.4rem;
+  font-weight: 600;
+  width: 260px;
+}
+
+.upe-edit-input:focus {
+  outline: none;
+  border-color: var(--accent, #ff6600);
+  background: rgba(255,255,255,0.15);
+}
+
+.upe-edit-save,
+.upe-edit-cancel {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.upe-edit-save:hover:not(:disabled) {
+  background: rgba(34,197,94,0.2);
+  transform: translateY(-1px);
+}
+
+.upe-edit-save:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.upe-edit-cancel:hover {
+  background: rgba(239,68,68,0.2);
+  transform: translateY(-1px);
+}
+
+.upe-edit-input--invalid {
+  border-color: rgba(239, 68, 68, 0.6) !important;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.15);
+}
+
+.upe-field-error {
+  display: block;
+  font-size: 0.76rem;
+  color: #fca5a5;
+  margin-top: 4px;
+  font-weight: 500;
+}

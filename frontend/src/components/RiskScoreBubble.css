@@ -1,0 +1,143 @@
+/* src/components/RiskScoreBubble.css */
+
+.risk-bubble {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+
+  background: var(--card-bg);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.risk-bubble:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+.risk-bubble-score {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.risk-bubble-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* ── Score explanation modal ── */
+.rsb-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 80px 30px;
+}
+
+.rsb-modal {
+  position: relative;
+  width: min(340px, 90vw);
+  background: var(--card-bg, rgba(15,23,42,0.98));
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+  padding: 20px;
+  animation: rsb-slide-up 0.2s ease;
+}
+
+@keyframes rsb-slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.rsb-modal-close {
+  position: absolute;
+  top: 12px; right: 14px;
+  background: none; border: none;
+  color: var(--text-muted); cursor: pointer;
+  padding: 4px; border-radius: 6px;
+}
+.rsb-modal-close:hover { color: var(--text-primary); }
+
+.rsb-modal-hero {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.rsb-modal-score {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  border: 3px solid;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.rsb-modal-score-num  { font-size: 1.5rem; font-weight: 800; line-height: 1; }
+.rsb-modal-score-lbl  { font-size: 0.55rem; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
+.rsb-modal-score-level { font-size: 0.6rem; font-weight: 700; text-transform: uppercase; margin-top: 1px; }
+
+.rsb-modal-intro { flex: 1; }
+.rsb-modal-p { font-size: 0.78rem; color: var(--text-muted); margin: 0 0 6px; line-height: 1.5; }
+.rsb-modal-p strong { color: var(--text-primary); }
+
+.rsb-dims { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+
+.rsb-dim-header {
+  display: flex; justify-content: space-between;
+  font-size: 0.75rem; margin-bottom: 3px;
+}
+
+.rsb-dim-label { color: var(--text-primary); font-weight: 500; }
+.rsb-dim-score { font-weight: 700; }
+
+.rsb-dim-bar-track {
+  height: 4px; background: rgba(255,255,255,0.06);
+  border-radius: 99px; overflow: hidden;
+}
+.rsb-dim-bar-fill {
+  height: 100%; border-radius: 99px;
+  transition: width 0.6s ease;
+}
+
+.rsb-modal-footer { display: flex; justify-content: flex-end; }
+.rsb-modal-link {
+  display: flex; align-items: center; gap: 4px;
+  background: none; border: none;
+  color: var(--accent); font-size: 0.78rem; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 2px;
+}
+
+/* Tints */
+.risk-bubble-low {
+  border-color: rgba(52, 211, 153, 0.7);
+  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.3);
+}
+
+.risk-bubble-medium {
+  border-color: rgba(250, 204, 21, 0.7);
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.3);
+}
+
+.risk-bubble-high {
+  border-color: rgba(248, 113, 113, 0.8);
+  box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.3);
+}

@@ -1,0 +1,195 @@
+/* CatalogBrowserModal.css */
+
+.cb-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: cb-fade-in 0.18s ease;
+}
+
+@keyframes cb-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.cb-panel {
+  width: min(520px, 94vw);
+  max-height: 80vh;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: cb-slide-up 0.22s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+}
+
+@keyframes cb-slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Header */
+.cb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--card-border);
+  flex-shrink: 0;
+}
+
+.cb-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.cb-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+}
+.cb-close:hover {
+  background: var(--card-border);
+  color: var(--text-primary);
+}
+
+/* Search */
+.cb-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--card-border);
+  flex-shrink: 0;
+}
+
+.cb-search-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.cb-search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+.cb-search-input::placeholder { color: var(--text-muted); }
+
+.cb-search-clear {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 2px 6px;
+  font-size: 0.8rem;
+  border-radius: 4px;
+}
+.cb-search-clear:hover { color: var(--text-primary); }
+
+/* List */
+.cb-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.cb-loading,
+.cb-empty {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  padding: 32px 20px;
+}
+
+/* Row */
+.cb-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  transition: background 0.12s;
+}
+.cb-row:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.cb-row-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cb-row-name {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cb-row-cat {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+/* Risk pill */
+.cb-risk-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  flex-shrink: 0;
+}
+.cb-risk-low  { color: var(--risk-low); border-color: rgba(34,197,94,0.3);  background: rgba(34,197,94,0.1); }
+.cb-risk-med  { color: var(--risk-medium); border-color: rgba(255,162,76,0.3); background: rgba(255,162,76,0.1); }
+.cb-risk-high { color: var(--risk-high); border-color: rgba(255,92,122,0.3); background: rgba(255,92,122,0.1); }
+
+/* Add button */
+.cb-add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 102, 0, 0.4);
+  background: rgba(255, 102, 0, 0.1);
+  color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  transition: background 0.15s, border-color 0.15s;
+}
+.cb-add-btn:hover:not(:disabled) {
+  background: rgba(255, 102, 0, 0.2);
+  border-color: rgba(255, 102, 0, 0.6);
+}
+.cb-add-btn--added {
+  border-color: rgba(34, 197, 94, 0.4);
+  background: rgba(34, 197, 94, 0.1);
+  color: var(--risk-low);
+  cursor: default;
+}
+.cb-add-btn:disabled { opacity: 0.6; }

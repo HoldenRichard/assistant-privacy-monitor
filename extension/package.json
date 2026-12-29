@@ -1,0 +1,13 @@
+{
+  "name": "assistant-privacy-extension",
+  "version": "1.0.0",
+  "description": "AssIstant Privacy Monitor browser extension",
+  "scripts": {
+    "pack": "node scripts/pack.js",
+    "bump": "node scripts/bump-version.js patch",
+    "bump:minor": "node scripts/bump-version.js minor",
+    "bump:major": "node scripts/bump-version.js major",
+    "bump:set": "node scripts/bump-version.js --set",
+    "release": "node scripts/bump-version.js patch && node scripts/pack.js"
+  }
+}

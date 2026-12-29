@@ -1,0 +1,26 @@
+{
+  "name": "AssIstant Privacy Dashboard",
+  "short_name": "AssIstant",
+  "description": "AI-powered privacy risk dashboard — analyze apps, track your risk score, and get actionable recommendations.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#0a0a14",
+  "theme_color": "#7c5cff",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["productivity", "utilities", "security"],
+  "lang": "en-US"
+}

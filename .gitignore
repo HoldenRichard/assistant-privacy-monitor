@@ -1,0 +1,33 @@
+# Python
+venv/
+__pycache__/
+backend/node_modules/
+backend/package.json
+backend/package-lock.json
+
+# Node
+frontend/node_modules/
+frontend/dist/
+dist/
+extension/node_modules/
+
+# OS
+.DS_Store
+
+# SQLite DB and WAL sidecar files
+*.db
+*.db-journal
+*.sqlite-journal
+*.db-wal
+*.db-shm
+
+# Logs
+*.log
+
+# Secrets — never commit
+backend/.env
+frontend/.env
+
+# Any other environment file
+.env
+.env.*

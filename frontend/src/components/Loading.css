@@ -1,0 +1,58 @@
+.skel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.skel-card {
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.skel-line,
+.skel-pill {
+  border-radius: 8px;
+  animation: skelShimmer 1.3s ease-in-out infinite;
+  background: linear-gradient(
+    90deg,
+    var(--skel-a, rgba(30, 41, 59, 0.75)),
+    var(--skel-b, rgba(55, 65, 90, 0.9)),
+    var(--skel-a, rgba(30, 41, 59, 0.75))
+  );
+  background-size: 200% 100%;
+}
+
+.skel-line--title  { height: 16px; width: 52%; }
+.skel-line--body   { height: 12px; width: 78%; }
+.skel-line--short  { height: 10px; width: 38%; }
+
+.skel-pill {
+  height: 22px;
+  width: 62px;
+  border-radius: 999px;
+}
+
+@keyframes skelShimmer {
+  from { background-position: 100% 0; }
+  to   { background-position: -100% 0; }
+}
+
+/* Light mode */
+[data-theme="light"] .skel-line,
+[data-theme="light"] .skel-pill {
+  --skel-a: rgba(226, 232, 240, 0.9);
+  --skel-b: rgba(203, 213, 225, 0.95);
+}

@@ -1,0 +1,156 @@
+/* UserRulesPage.css */
+.urp-page { padding-bottom: 60px; }
+
+.urp-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  background: var(--surface, #1a1d27);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+}
+
+.urp-input {
+  flex: 1;
+  min-width: 140px;
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+}
+.urp-input:focus { outline: none; border-color: var(--accent); }
+
+.urp-select {
+  padding: 8px 10px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.urp-btn-primary {
+  padding: 8px 18px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+}
+.urp-btn-primary:hover { opacity: 0.85; }
+.urp-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.urp-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.urp-count { font-size: 0.82rem; color: var(--text-muted); }
+
+.urp-btn {
+  padding: 6px 14px;
+  background: rgba(255, 102, 0, 0.1);
+  border: 1px solid rgba(255, 102, 0, 0.2);
+  color: var(--accent);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.urp-btn:hover { background: rgba(255, 102, 0, 0.15); }
+
+.urp-list { display: flex; flex-direction: column; gap: 10px; }
+
+.urp-rule-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  background: var(--surface, #1a1d27);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px;
+  transition: border-color 0.15s;
+}
+.urp-rule-card:hover { border-color: rgba(255, 102, 0, 0.15); }
+
+.urp-rule-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.urp-rule-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.urp-rule-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.urp-code {
+  font-family: monospace;
+  font-size: 0.78rem;
+  color: #60a5fa;
+  background: rgba(96,165,250,0.08);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.urp-field {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.urp-rule-date { font-size: 0.72rem; color: var(--text-muted); }
+
+.urp-rule-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.urp-sev {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 99px;
+}
+.urp-sev--1 { background: rgba(34,197,94,0.1); color: var(--risk-low); }
+.urp-sev--2 { background: rgba(255,162,76,0.1); color: var(--risk-medium); }
+.urp-sev--3 { background: rgba(255,92,122,0.1); color: var(--risk-high); }
+
+.urp-del-btn {
+  background: transparent;
+  border: 1px solid rgba(255,92,122,0.2);
+  color: var(--risk-high);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.urp-del-btn:hover { background: rgba(255,92,122,0.1); }
+
+@media (max-width: 640px) {
+  .urp-form { flex-direction: column; }
+  .urp-input, .urp-select, .urp-btn-primary { width: 100%; }
+}

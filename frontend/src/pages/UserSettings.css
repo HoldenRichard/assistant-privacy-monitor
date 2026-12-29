@@ -1,0 +1,265 @@
+/* src/pages/UserSettings.css */
+
+.user-settings-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+}
+
+.usp-header h1 {
+  color: var(--text-primary);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.usp-subtitle {
+  color: var(--text-secondary);
+  margin-top: 4px;
+  font-size: 0.95rem;
+}
+
+.usp-empty {
+  margin-top: 24px;
+  color: var(--text-muted);
+}
+
+/* Profile cards */
+.usp-profiles {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.usp-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: var(--card-shadow);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.usp-card--active {
+  border-color: var(--accent);
+}
+
+.usp-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.usp-card-header h2 {
+  color: var(--text-primary);
+  font-size: 1.2rem;
+}
+
+.usp-card-sub {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.usp-card-sub span {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.usp-pill {
+  font-size: 0.7rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  padding: 4px 10px;
+  color: var(--accent);
+}
+
+.usp-card-desc {
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+/* Actions */
+.usp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.usp-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  border-radius: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  font-size: 0.84rem;
+  transition: 0.15s ease;
+}
+
+.usp-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.usp-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.usp-btn-danger {
+  background: rgba(255, 80, 80, 0.12);
+  border-color: rgba(255, 80, 80, 0.4);
+  color: #ff9a9a;
+}
+
+.usp-btn-danger:hover:not(:disabled) {
+  background: rgba(255, 80, 80, 0.22);
+}
+
+/* Editor Form */
+.usp-editor {
+  margin-top: 40px;
+}
+
+.usp-editor h2 {
+  color: var(--text-primary);
+}
+
+.usp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.usp-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+}
+
+.usp-form input,
+.usp-form textarea {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 9px 10px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+/* Mode pill group */
+.usp-mode-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.usp-mode-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.usp-mode-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.usp-mode-pill {
+  border-radius: 999px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.usp-mode-pill--active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.usp-mode-pill:hover:not(.usp-mode-pill--active) {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+/* Buttons row */
+.usp-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.usp-btn-primary {
+  background: var(--accent);
+  border-radius: 10px;
+  border: none;
+  padding: 8px 16px;
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.usp-btn-primary:hover:enabled {
+  background: #b28aff;
+}
+
+.usp-error {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+  font-size: 0.88rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 720px) {
+  .user-settings-page {
+    padding: 24px 16px 48px;
+  }
+
+  .usp-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .usp-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .usp-actions {
+    flex-wrap: wrap;
+  }
+
+  .usp-form {
+    gap: 14px;
+  }
+
+  .usp-mode-options {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .usp-buttons {
+    flex-direction: column;
+  }
+
+  .usp-btn-primary {
+    width: 100%;
+    text-align: center;
+  }
+}

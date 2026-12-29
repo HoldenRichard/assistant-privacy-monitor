@@ -1,0 +1,171 @@
+/* admin-page.css
+   Common layout + header for admin pages.
+*/
+
+.admin-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+}
+
+/* Top header block */
+.admin-page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.admin-page-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.admin-page-subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* Header with actions (e.g. buttons on right) */
+.admin-page-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-page-header-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Sections within a page */
+.admin-section {
+  margin-top: 24px;
+}
+
+.admin-section:first-of-type {
+  margin-top: 0;
+}
+
+.admin-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+/* Search input used in admin tables */
+.admin-search-input {
+  flex-shrink: 0;
+  width: 220px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--card-border);
+  background: rgba(255,255,255,0.05);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.admin-search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.12);
+}
+
+.admin-search-input::placeholder {
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  .admin-search-input {
+    width: 100%;
+  }
+}
+
+.admin-section-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.admin-section-subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.admin-section-inline-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Layout helpers for grids on admin pages */
+.admin-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.admin-grid--two {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.admin-grid--three {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+/* Split layout: e.g. main + sidebar */
+.admin-layout-split {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(260px, 1fr);
+  gap: 24px;
+}
+
+/* ── Pagination ─────────────────────────────────────── */
+.admin-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--card-border);
+}
+
+.admin-pagination-info {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  min-width: 60px;
+  text-align: center;
+}
+
+@media (max-width: 960px) {
+  .admin-page {
+    padding: 24px 16px 32px;
+  }
+
+  .admin-layout-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-page-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

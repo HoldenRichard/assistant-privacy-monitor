@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AssIstant Privacy Monitor</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="popup-header">
+    <img class="popup-logo" src="icons/icon32.png" alt="AssIstant" />
+    <span class="popup-title">AssIstant</span>
+    <span class="popup-domain" id="domain">—</span>
+  </header>
+
+  <!-- Tab bar -->
+  <nav class="popup-tabs" id="popup-tabs">
+    <button class="popup-tab active" data-tab="score">Score</button>
+    <button class="popup-tab" data-tab="history">History</button>
+    <button class="popup-tab" data-tab="settings">Settings</button>
+  </nav>
+
+  <!-- Score tab (main content) -->
+  <div class="popup-tab-panel" id="tab-score">
+    <main id="main">
+      <div class="popup-loading">
+        <div class="spin"></div>
+        <span>Checking page…</span>
+      </div>
+    </main>
+  </div>
+
+  <!-- History tab -->
+  <div class="popup-tab-panel" id="tab-history" style="display:none">
+    <div id="history-content" class="popup-history-panel">
+      <div class="popup-loading"><div class="spin"></div><span>Loading history…</span></div>
+    </div>
+  </div>
+
+  <!-- Settings tab -->
+  <div class="popup-tab-panel" id="tab-settings" style="display:none">
+    <div class="popup-settings-panel">
+      <div class="popup-settings-row">
+        <span>High-risk alerts</span>
+        <label class="popup-mini-toggle"><input type="checkbox" id="ps-notify" /><span></span></label>
+      </div>
+      <div class="popup-settings-row">
+        <span>Auto-sync to dashboard</span>
+        <label class="popup-mini-toggle"><input type="checkbox" id="ps-autosync" /><span></span></label>
+      </div>
+      <div class="popup-settings-row">
+        <span>Content script analysis</span>
+        <label class="popup-mini-toggle"><input type="checkbox" id="ps-content" /><span></span></label>
+      </div>
+      <div class="popup-settings-divider"></div>
+      <button class="popup-settings-link" id="ps-open-options">Open full settings ↗</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

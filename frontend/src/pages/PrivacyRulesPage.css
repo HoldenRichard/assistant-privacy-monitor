@@ -1,0 +1,151 @@
+/* PrivacyRulesPage.css */
+.prp-page { padding-bottom: 60px; }
+
+.prp-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding-bottom: 0;
+}
+
+.prp-tab {
+  padding: 9px 20px;
+  border-radius: 10px 10px 0 0;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+  margin-bottom: -1px;
+}
+.prp-tab:hover { color: var(--text-primary); }
+.prp-tab--active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.prp-tab-body { margin-top: 20px; }
+
+.prp-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+
+.prp-form-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.prp-input {
+  flex: 1;
+  min-width: 120px;
+  padding: 8px 12px;
+  background: var(--chip-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+}
+.prp-input--mono { font-family: monospace; }
+.prp-input:focus { outline: none; border-color: var(--accent); }
+
+.prp-select {
+  padding: 8px 10px;
+  background: var(--chip-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.prp-add-btn {
+  padding: 8px 18px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+}
+.prp-add-btn:hover { opacity: 0.85; }
+.prp-add-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.prp-empty {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  padding: 24px 0;
+}
+
+.prp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.prp-table th {
+  text-align: left;
+  padding: 8px 12px;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.prp-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: var(--text-primary);
+}
+.prp-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+.prp-name { font-weight: 600; }
+.prp-mono { font-family: monospace; font-size: 0.82rem; }
+.prp-muted { color: var(--text-muted); font-size: 0.8rem; }
+.prp-truncate { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.prp-cat {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(255, 102, 0, 0.1);
+  color: var(--accent);
+}
+.prp-cat--advertising { background: rgba(255,92,122,0.1); color: var(--risk-high); }
+.prp-cat--fingerprinting { background: rgba(255,162,76,0.1); color: var(--risk-medium); }
+.prp-cat--session_replay { background: rgba(96,165,250,0.1); color: #60a5fa; }
+.prp-cat--social { background: rgba(34,197,94,0.1); color: var(--risk-low); }
+
+.prp-sev {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.prp-sev--1 { background: rgba(34,197,94,0.1); color: var(--risk-low); }
+.prp-sev--2 { background: rgba(255,162,76,0.1); color: var(--risk-medium); }
+.prp-sev--3 { background: rgba(255,92,122,0.1); color: var(--risk-high); }
+
+.prp-link { color: var(--accent); font-size: 0.78rem; }
+.prp-link:hover { text-decoration: underline; }
+
+.prp-del-btn {
+  background: transparent;
+  border: 1px solid rgba(255,92,122,0.2);
+  color: var(--risk-high);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.prp-del-btn:hover { background: rgba(255,92,122,0.1); }

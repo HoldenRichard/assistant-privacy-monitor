@@ -1,0 +1,256 @@
+/* ReportCard.css */
+
+.report-card-page .user-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.rc-download-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 102, 0, 0.35);
+  background: rgba(255, 102, 0, 0.1);
+  color: var(--accent);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  flex-shrink: 0;
+}
+
+.rc-download-btn:hover {
+  background: rgba(255, 102, 0, 0.2);
+  border-color: rgba(255, 102, 0, 0.55);
+}
+
+.rc-hero {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 24px;
+  background: var(--card-bg, rgba(20, 14, 40, 0.8));
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.rc-grade-ring {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 4px solid;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rc-grade-letter {
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.rc-grade-label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+  margin-top: 2px;
+}
+
+.rc-hero-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rc-hero-user {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.rc-hero-email {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.rc-hero-score {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.rc-delta {
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+.rc-delta--up   { color: var(--risk-high); }
+.rc-delta--down { color: var(--risk-low); }
+
+.rc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.rc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  background: var(--card-bg, rgba(20, 14, 40, 0.8));
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+}
+
+.rc-card-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.rc-card-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.rc-card-sub {
+  font-size: 0.72rem;
+  color: var(--risk-high);
+}
+
+.rc-section {
+  margin-bottom: 24px;
+}
+
+.rc-section-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 12px;
+}
+
+.rc-apps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rc-app-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--card-bg, rgba(20, 14, 40, 0.8));
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+}
+
+.rc-app-name {
+  flex: 1;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.rc-app-level {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.rc-level--low    { background: rgba(34,197,94,0.12);  color: var(--risk-low); }
+.rc-level--medium { background: rgba(255,162,76,0.12); color: var(--risk-medium); }
+.rc-level--high   { background: rgba(255,92,122,0.12); color: var(--risk-high); }
+.rc-level--unknown { background: rgba(148,163,184,0.12); color: #94a3b8; }
+
+.rc-app-score {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  min-width: 32px;
+  text-align: right;
+}
+
+/* ── Print / PDF styles ── */
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff !important; color: #000 !important; font-size: 11pt; }
+
+  /* Hide interactive chrome */
+  .sidebar,
+  .sidebar-mobile-toggle,
+  .rc-download-btn,
+  .rc-print-btn,
+  .risk-bubble,
+  .chat-input-bar,
+  nav { display: none !important; }
+
+  /* Full-width layout */
+  .report-card-page {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Header */
+  .rc-header {
+    border-bottom: 2px solid #000 !important;
+    margin-bottom: 20px !important;
+    padding-bottom: 14px !important;
+    page-break-inside: avoid;
+  }
+
+  /* Keep grade ring readable */
+  .rc-grade-ring circle { stroke: #000 !important; }
+  .rc-grade-text { fill: #000 !important; }
+
+  /* Stats grid */
+  .rc-stats-grid {
+    border: 1px solid #ccc !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .rc-stat {
+    border: 1px solid #ddd !important;
+    background: #f5f5f5 !important;
+    break-inside: avoid;
+  }
+  .rc-stat-num, .rc-stat-label { color: #000 !important; }
+
+  /* Sections get page breaks */
+  .rc-section {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    margin-top: 20px;
+    border: 1px solid #ddd !important;
+    background: #fff !important;
+  }
+  .rc-section + .rc-section { page-break-before: auto; }
+
+  /* App rows */
+  .rc-app-row { border-bottom: 1px solid #eee !important; background: #fff !important; }
+  .rc-risk-pill { border: 1px solid #999 !important; }
+}

@@ -1,0 +1,110 @@
+/* ============================================
+   UserSnapshots.css
+   ============================================ */
+
+.user-snapshots-page {
+  max-width: 900px;
+}
+
+/* Chart card */
+.snapshots-chart-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 18px 22px 14px;
+  margin-bottom: 24px;
+  box-shadow: var(--card-shadow);
+}
+
+.snapshots-chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.snapshots-chart-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.snapshots-chart-stats {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.snapshots-stat {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.snapshots-stat strong {
+  color: var(--text-primary);
+}
+
+.snapshots-stat.stat-up {
+  color: #ef4444;
+}
+
+.snapshots-stat.stat-up strong {
+  color: #ef4444;
+}
+
+.snapshots-stat.stat-down {
+  color: var(--risk-low);
+}
+
+.snapshots-stat.stat-down strong {
+  color: var(--risk-low);
+}
+
+/* Recharts overrides */
+.recharts-cartesian-axis-tick-value {
+  fill: var(--text-muted, #888);
+}
+
+.snap-tooltip {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+.snap-tooltip-date {
+  margin: 0 0 2px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.snap-tooltip-score {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.snap-tooltip-score strong {
+  font-size: 1.05rem;
+}
+
+/* Empty state */
+.snapshots-empty-state {
+  margin-top: 8px;
+}
+
+/* Error */
+.user-page-error {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+  font-size: 0.88rem;
+}

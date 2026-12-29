@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "AssIstant Privacy Monitor",
+  "version": "1.0.0",
+  "description": "Real-time privacy risk monitoring. Detects trackers, scores every site you visit, and sends data to your AssIstant dashboard.",
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "assistant-privacy@assistant.app",
+      "strict_min_version": "109.0"
+    }
+  },
+
+  "permissions": [
+    "tabs",
+    "webRequest",
+    "storage",
+    "activeTab",
+    "notifications",
+    "alarms"
+  ],
+
+  "host_permissions": ["<all_urls>"],
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AssIstant Privacy Monitor",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "options_page": "options.html",
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": ["data/trackers.json"],
+      "matches": ["chrome-extension://*/*"]
+    }
+  ]
+}
